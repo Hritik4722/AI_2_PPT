@@ -27,9 +27,10 @@ function getInitialTheme(){
 }
 
 export default function Navbar(){
+
     const {data:session, isPending} = authClient.useSession()
     const [theme, setTheme] = useState("dark")
-
+    
     const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)

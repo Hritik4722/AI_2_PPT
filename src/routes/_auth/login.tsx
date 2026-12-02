@@ -1,10 +1,14 @@
 import Loginform from '#/components/auth/login-form'
+import { authMiddleware } from '#/middleware/auth'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import {z} from "zod"
 export const Route = createFileRoute('/_auth/login')({
     validateSearch:z.object({
         redirect:z.string().optional()
     }),
+    // server : {
+    //     middleware: [authMiddleware]
+    // },
   component: LoginPage,
 })
 
