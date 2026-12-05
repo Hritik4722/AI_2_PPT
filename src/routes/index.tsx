@@ -3,12 +3,16 @@ import { Label } from '#/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select'
 import { Slider } from '#/components/ui/slider'
 import { Textarea } from '#/components/ui/textarea'
+import { createPreesentation } from '#/features/presentation/actions/presentation-mutation'
 import { LAYOUT_OPTIONS, SLIDE_STYLES, TONE_OPTIONS } from '#/features/presentation/constant/presentation-options'
 import { PRESENTATION_TEMPLATES } from '#/features/presentation/constant/presentation-templates'
+import { presentationQueryKeys } from '#/features/presentation/hooks/query-keys'
 import { getSession } from '#/lib/auth.functions'
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
 import { Wand2 } from 'lucide-react'
 import { useState } from 'react'
+import { toast } from 'sonner'
 
 type HomeFormState = {
   content: string
@@ -34,6 +38,9 @@ export const Route = createFileRoute('/')({
 })
 
 function Home() {
+
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const [form, setForm] = useState<HomeFormState>({
     content: '',
     slideCount: 8,
@@ -41,6 +48,39 @@ function Home() {
     tone: 'formal',
     layout: 'balanced',
   })
+
+  const createMut = useMutation({
+    mutationFn:()=>createPreesentation({
+      data:{
+        prompt: form.content.trim(),
+        slideCount: form.slideCount,
+        style : form.style,
+        tone : form.tone,
+        layout: form.layout,
+      }
+    }),
+    onSuccess:(presentation)=>{
+      toast.success("Presentation created");
+      queryClient.invalidateQueries({queryKey:presentationQueryKeys.list()})
+      navigate({
+        to:"/presentations/$presentationId",
+        params:{presentationId:presentation.id}
+      })
+    },
+    onError:(error)=>{
+      toast.error("could not create prresentation")
+      console.log(error)
+    }
+  })
+
+  const handleCreate = ()=>{
+    if(!form.content.trim()){
+      toast.error("Please enter something")
+      return;
+    }
+
+    createMut.mutate();
+  }
 
   return (
     <main className="min-h-screen px-4 pt-28 pb-16 sm:pt-32">
@@ -169,7 +209,8 @@ function Home() {
           <div className='fles justify-center pt-2'>
             <Button
               size={"lg"}
-              onClick={() => { }}
+              onClick={handleCreate}
+              disabled={createMut.isPending || !form.content.trim()}
               className='rounded-xl px-8 gap-2 font-semibold'
             >
               <Wand2 className='size-5' />

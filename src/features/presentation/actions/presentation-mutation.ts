@@ -20,8 +20,9 @@ export const createPreesentation = createServerFn({ method: 'POST' })
         prompt: data.prompt,
         slideCount: data.slideCount,
         style: data.style,
+        tone: data.tone,
         layout: data.layout,
-        status: PresentationStatus.COMPLETED,
+        status: 'GENERATING',
       },
     })
 

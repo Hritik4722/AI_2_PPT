@@ -20,8 +20,18 @@ export type PresentationModel = runtime.Types.Result.DefaultSelection<Prisma.$Pr
 
 export type AggregatePresentation = {
   _count: PresentationCountAggregateOutputType | null
+  _avg: PresentationAvgAggregateOutputType | null
+  _sum: PresentationSumAggregateOutputType | null
   _min: PresentationMinAggregateOutputType | null
   _max: PresentationMaxAggregateOutputType | null
+}
+
+export type PresentationAvgAggregateOutputType = {
+  slideCount: number | null
+}
+
+export type PresentationSumAggregateOutputType = {
+  slideCount: number | null
 }
 
 export type PresentationMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type PresentationMinAggregateOutputType = {
   userId: string | null
   title: string | null
   prompt: string | null
+  slideCount: number | null
   style: string | null
   tone: string | null
   layout: string | null
@@ -42,6 +53,7 @@ export type PresentationMaxAggregateOutputType = {
   userId: string | null
   title: string | null
   prompt: string | null
+  slideCount: number | null
   style: string | null
   tone: string | null
   layout: string | null
@@ -55,6 +67,7 @@ export type PresentationCountAggregateOutputType = {
   userId: number
   title: number
   prompt: number
+  slideCount: number
   style: number
   tone: number
   layout: number
@@ -65,11 +78,20 @@ export type PresentationCountAggregateOutputType = {
 }
 
 
+export type PresentationAvgAggregateInputType = {
+  slideCount?: true
+}
+
+export type PresentationSumAggregateInputType = {
+  slideCount?: true
+}
+
 export type PresentationMinAggregateInputType = {
   id?: true
   userId?: true
   title?: true
   prompt?: true
+  slideCount?: true
   style?: true
   tone?: true
   layout?: true
@@ -83,6 +105,7 @@ export type PresentationMaxAggregateInputType = {
   userId?: true
   title?: true
   prompt?: true
+  slideCount?: true
   style?: true
   tone?: true
   layout?: true
@@ -96,6 +119,7 @@ export type PresentationCountAggregateInputType = {
   userId?: true
   title?: true
   prompt?: true
+  slideCount?: true
   style?: true
   tone?: true
   layout?: true
@@ -143,6 +167,18 @@ export type PresentationAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PresentationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PresentationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PresentationMinAggregateInputType
@@ -173,6 +209,8 @@ export type PresentationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: PresentationCountAggregateInputType | true
+  _avg?: PresentationAvgAggregateInputType
+  _sum?: PresentationSumAggregateInputType
   _min?: PresentationMinAggregateInputType
   _max?: PresentationMaxAggregateInputType
 }
@@ -182,6 +220,7 @@ export type PresentationGroupByOutputType = {
   userId: string
   title: string
   prompt: string
+  slideCount: number
   style: string
   tone: string
   layout: string
@@ -189,6 +228,8 @@ export type PresentationGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: PresentationCountAggregateOutputType | null
+  _avg: PresentationAvgAggregateOutputType | null
+  _sum: PresentationSumAggregateOutputType | null
   _min: PresentationMinAggregateOutputType | null
   _max: PresentationMaxAggregateOutputType | null
 }
@@ -216,6 +257,7 @@ export type PresentationWhereInput = {
   userId?: Prisma.StringFilter<"Presentation"> | string
   title?: Prisma.StringFilter<"Presentation"> | string
   prompt?: Prisma.StringFilter<"Presentation"> | string
+  slideCount?: Prisma.IntFilter<"Presentation"> | number
   style?: Prisma.StringFilter<"Presentation"> | string
   tone?: Prisma.StringFilter<"Presentation"> | string
   layout?: Prisma.StringFilter<"Presentation"> | string
@@ -231,6 +273,7 @@ export type PresentationOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   prompt?: Prisma.SortOrder
+  slideCount?: Prisma.SortOrder
   style?: Prisma.SortOrder
   tone?: Prisma.SortOrder
   layout?: Prisma.SortOrder
@@ -249,6 +292,7 @@ export type PresentationWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"Presentation"> | string
   title?: Prisma.StringFilter<"Presentation"> | string
   prompt?: Prisma.StringFilter<"Presentation"> | string
+  slideCount?: Prisma.IntFilter<"Presentation"> | number
   style?: Prisma.StringFilter<"Presentation"> | string
   tone?: Prisma.StringFilter<"Presentation"> | string
   layout?: Prisma.StringFilter<"Presentation"> | string
@@ -264,6 +308,7 @@ export type PresentationOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   prompt?: Prisma.SortOrder
+  slideCount?: Prisma.SortOrder
   style?: Prisma.SortOrder
   tone?: Prisma.SortOrder
   layout?: Prisma.SortOrder
@@ -271,8 +316,10 @@ export type PresentationOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PresentationCountOrderByAggregateInput
+  _avg?: Prisma.PresentationAvgOrderByAggregateInput
   _max?: Prisma.PresentationMaxOrderByAggregateInput
   _min?: Prisma.PresentationMinOrderByAggregateInput
+  _sum?: Prisma.PresentationSumOrderByAggregateInput
 }
 
 export type PresentationScalarWhereWithAggregatesInput = {
@@ -283,6 +330,7 @@ export type PresentationScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
   title?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
   prompt?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
+  slideCount?: Prisma.IntWithAggregatesFilter<"Presentation"> | number
   style?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
   tone?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
   layout?: Prisma.StringWithAggregatesFilter<"Presentation"> | string
@@ -295,6 +343,7 @@ export type PresentationCreateInput = {
   id?: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -310,6 +359,7 @@ export type PresentationUncheckedCreateInput = {
   userId: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -323,6 +373,7 @@ export type PresentationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -338,6 +389,7 @@ export type PresentationUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -352,6 +404,7 @@ export type PresentationCreateManyInput = {
   userId: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -364,6 +417,7 @@ export type PresentationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -377,6 +431,7 @@ export type PresentationUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -400,6 +455,7 @@ export type PresentationCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   prompt?: Prisma.SortOrder
+  slideCount?: Prisma.SortOrder
   style?: Prisma.SortOrder
   tone?: Prisma.SortOrder
   layout?: Prisma.SortOrder
@@ -408,11 +464,16 @@ export type PresentationCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type PresentationAvgOrderByAggregateInput = {
+  slideCount?: Prisma.SortOrder
+}
+
 export type PresentationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   prompt?: Prisma.SortOrder
+  slideCount?: Prisma.SortOrder
   style?: Prisma.SortOrder
   tone?: Prisma.SortOrder
   layout?: Prisma.SortOrder
@@ -426,12 +487,17 @@ export type PresentationMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   prompt?: Prisma.SortOrder
+  slideCount?: Prisma.SortOrder
   style?: Prisma.SortOrder
   tone?: Prisma.SortOrder
   layout?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PresentationSumOrderByAggregateInput = {
+  slideCount?: Prisma.SortOrder
 }
 
 export type PresentationScalarRelationFilter = {
@@ -481,6 +547,14 @@ export type PresentationUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PresentationScalarWhereInput | Prisma.PresentationScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EnumPresentationStatusFieldUpdateOperationsInput = {
   set?: $Enums.PresentationStatus
 }
@@ -503,6 +577,7 @@ export type PresentationCreateWithoutUserInput = {
   id?: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -516,6 +591,7 @@ export type PresentationUncheckedCreateWithoutUserInput = {
   id?: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -559,6 +635,7 @@ export type PresentationScalarWhereInput = {
   userId?: Prisma.StringFilter<"Presentation"> | string
   title?: Prisma.StringFilter<"Presentation"> | string
   prompt?: Prisma.StringFilter<"Presentation"> | string
+  slideCount?: Prisma.IntFilter<"Presentation"> | number
   style?: Prisma.StringFilter<"Presentation"> | string
   tone?: Prisma.StringFilter<"Presentation"> | string
   layout?: Prisma.StringFilter<"Presentation"> | string
@@ -571,6 +648,7 @@ export type PresentationCreateWithoutSlidesInput = {
   id?: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -585,6 +663,7 @@ export type PresentationUncheckedCreateWithoutSlidesInput = {
   userId: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -613,6 +692,7 @@ export type PresentationUpdateWithoutSlidesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -627,6 +707,7 @@ export type PresentationUncheckedUpdateWithoutSlidesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -639,6 +720,7 @@ export type PresentationCreateManyUserInput = {
   id?: string
   title: string
   prompt: string
+  slideCount?: number
   style: string
   tone: string
   layout: string
@@ -651,6 +733,7 @@ export type PresentationUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -664,6 +747,7 @@ export type PresentationUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -677,6 +761,7 @@ export type PresentationUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   prompt?: Prisma.StringFieldUpdateOperationsInput | string
+  slideCount?: Prisma.IntFieldUpdateOperationsInput | number
   style?: Prisma.StringFieldUpdateOperationsInput | string
   tone?: Prisma.StringFieldUpdateOperationsInput | string
   layout?: Prisma.StringFieldUpdateOperationsInput | string
@@ -721,6 +806,7 @@ export type PresentationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   userId?: boolean
   title?: boolean
   prompt?: boolean
+  slideCount?: boolean
   style?: boolean
   tone?: boolean
   layout?: boolean
@@ -737,6 +823,7 @@ export type PresentationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   userId?: boolean
   title?: boolean
   prompt?: boolean
+  slideCount?: boolean
   style?: boolean
   tone?: boolean
   layout?: boolean
@@ -751,6 +838,7 @@ export type PresentationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   userId?: boolean
   title?: boolean
   prompt?: boolean
+  slideCount?: boolean
   style?: boolean
   tone?: boolean
   layout?: boolean
@@ -765,6 +853,7 @@ export type PresentationSelectScalar = {
   userId?: boolean
   title?: boolean
   prompt?: boolean
+  slideCount?: boolean
   style?: boolean
   tone?: boolean
   layout?: boolean
@@ -773,7 +862,7 @@ export type PresentationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PresentationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "prompt" | "style" | "tone" | "layout" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["presentation"]>
+export type PresentationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "title" | "prompt" | "slideCount" | "style" | "tone" | "layout" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["presentation"]>
 export type PresentationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   slides?: boolean | Prisma.Presentation$slidesArgs<ExtArgs>
@@ -797,6 +886,7 @@ export type $PresentationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     userId: string
     title: string
     prompt: string
+    slideCount: number
     style: string
     tone: string
     layout: string
@@ -1232,6 +1322,7 @@ export interface PresentationFieldRefs {
   readonly userId: Prisma.FieldRef<"Presentation", 'String'>
   readonly title: Prisma.FieldRef<"Presentation", 'String'>
   readonly prompt: Prisma.FieldRef<"Presentation", 'String'>
+  readonly slideCount: Prisma.FieldRef<"Presentation", 'Int'>
   readonly style: Prisma.FieldRef<"Presentation", 'String'>
   readonly tone: Prisma.FieldRef<"Presentation", 'String'>
   readonly layout: Prisma.FieldRef<"Presentation", 'String'>

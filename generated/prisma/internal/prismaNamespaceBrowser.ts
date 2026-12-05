@@ -147,6 +147,7 @@ export const PresentationScalarFieldEnum = {
   userId: 'userId',
   title: 'title',
   prompt: 'prompt',
+  slideCount: 'slideCount',
   style: 'style',
   tone: 'tone',
   layout: 'layout',
